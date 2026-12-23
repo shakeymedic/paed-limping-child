@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ph(text) {
-        return `<span style="color:#94a3b8">[${text || 'not recorded'}]</span>`;
+        return `<span style="color:#475569">[${text || 'not recorded'}]</span>`;
     }
 
     function fieldVal(v, placeholder) {
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const dateStr = now.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: '2-digit' });
         const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
-        n += `<b style="font-weight:bold;">LIMPING CHILD ASSESSMENT</b> <span style="font-size:0.85em;color:#64748b;">[${dateStr} ${timeStr}]</span><br>`;
+        n += `<b style="font-weight:bold;">LIMPING CHILD ASSESSMENT</b> <span style="font-size:0.85em;color:#475569;">[${dateStr} ${timeStr}]</span><br>`;
 
         // --- Patient summary ---
         n += heading('PATIENT SUMMARY');
@@ -322,12 +322,12 @@ document.addEventListener('DOMContentLoaded', () => {
         n += `Pain location: ${painLoc.length ? esc(painLoc.join(', ')) : ph('not specified')} | Character: ${fieldVal(val('pain_character'))} | Score: ${val('pain_score') ? esc(val('pain_score')) + '/10' : ph('not recorded')}<br>`;
         const wb = findCheckedRadio('weight_bearing');
         const wbText = wb === 'Non-weight-bearing'
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: Non-weight-bearing</span>`
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: Non-weight-bearing</span>`
             : fieldVal(wb);
         n += `Weight bearing: ${wbText}<br>`;
         const feverPresent = findCheckedRadio('fever_present');
         const feverText = feverPresent === 'Yes'
-            ? `<span style="color:#d97706;font-weight:bold">⚠️ Yes</span>${val('fever_temp') ? ' (' + esc(val('fever_temp')) + '°C)' : ''}`
+            ? `<span style="color:#b45309;font-weight:bold">⚠️ Yes</span>${val('fever_temp') ? ' (' + esc(val('fever_temp')) + '°C)' : ''}`
             : fieldVal(feverPresent);
         n += `Fever: ${feverText}${val('fever_temp') && feverPresent !== 'Yes' ? ' | Temperature: ' + esc(val('fever_temp')) : ''}<br>`;
         const illness = findCheckedRadio('recent_illness');
@@ -340,19 +340,19 @@ document.addEventListener('DOMContentLoaded', () => {
         n += `Morning stiffness: ${fieldVal(stiff === 'Yes' ? 'Yes' + (val('stiffness_duration') ? ' (' + val('stiffness_duration') + ' min)' : '') : stiff)} | `;
         const nightPain = findCheckedRadio('night_pain');
         const nightPainText = nightPain === 'Yes'
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>`
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>`
             : fieldVal(nightPain);
         n += `Night pain: ${nightPainText}<br>`;
         const constitutional = checkedValues('.constitutional');
-        n += `Constitutional symptoms: ${constitutional.length ? esc(constitutional.join(', ')) : '<span style="color:#16a34a">None</span>'}<br>`;
+        n += `Constitutional symptoms: ${constitutional.length ? esc(constitutional.join(', ')) : '<span style="color:#15803d">None</span>'}<br>`;
         const pmh = checkedValues('.pmh');
-        n += `Past history: ${pmh.length ? esc(pmh.join(', ')) : '<span style="color:#16a34a">None relevant</span>'}<br>`;
+        n += `Past history: ${pmh.length ? esc(pmh.join(', ')) : '<span style="color:#15803d">None relevant</span>'}<br>`;
 
         // --- pGALS ---
         n += heading('pGALS SCREENING');
         const pgalsLine = (id, label) => {
             const el = $(id);
-            const text = el && el.checked ? '<span style="color:#16a34a">Normal</span>' : ph('not performed');
+            const text = el && el.checked ? '<span style="color:#15803d">Normal</span>' : ph('not performed');
             n += `${label}: ${text}<br>`;
         };
         pgalsLine('pgals_gait_normal', 'Gait');
@@ -365,15 +365,15 @@ document.addEventListener('DOMContentLoaded', () => {
         n += heading('EXAMINATION');
         n += `Appearance: ${fieldVal(findCheckedRadio('general_appearance'))} | Temperature: ${val('exam_temp') ? esc(val('exam_temp')) + '°C' : ph('not recorded')} | HR: ${fieldVal(val('exam_hr'))}<br>`;
         const gait = checkedValues('.gait');
-        n += `Gait: ${gait.length ? esc(gait.join(', ')) : '<span style="color:#16a34a">Normal</span>'}<br>`;
+        n += `Gait: ${gait.length ? esc(gait.join(', ')) : '<span style="color:#15803d">Normal</span>'}<br>`;
         const limbSigns = checkedValues('.limb-sign');
-        n += `Affected limb: ${limbSigns.length ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${esc(limbSigns.join(', '))}</span>` : '<span style="color:#16a34a">No swelling/erythema/warmth/deformity</span>'}<br>`;
+        n += `Affected limb: ${limbSigns.length ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${esc(limbSigns.join(', '))}</span>` : '<span style="color:#15803d">No swelling/erythema/warmth/deformity</span>'}<br>`;
         n += `Hip examination: IR ${val('hip_ir') ? esc(val('hip_ir')) + '°' : ph('n/a')} | ER ${val('hip_er') ? esc(val('hip_er')) + '°' : ph('n/a')} | Flexion ${val('hip_flexion') ? esc(val('hip_flexion')) + '°' : ph('n/a')} | Abduction ${val('hip_abduction') ? esc(val('hip_abduction')) + '°' : ph('n/a')}<br>`;
         n += `Pain on movement: ${fieldVal(findCheckedRadio('hip_pain_movement'))} | Log roll: ${fieldVal(findCheckedRadio('log_roll'))} | FABER: ${fieldVal(findCheckedRadio('faber_test'))} | Thomas test: ${fieldVal(findCheckedRadio('thomas_test'))}<br>`;
         const legLength = findCheckedRadio('leg_length_discrepancy');
         n += `Leg length discrepancy: ${fieldVal(legLength === 'Yes' ? 'Yes' + (val('leg_length_measured') ? ' (' + val('leg_length_measured') + ' cm)' : '') : legLength)}<br>`;
         const kneeExam = checkedValues('.knee-exam');
-        n += `Knee examination: ${kneeExam.length ? esc(kneeExam.join(', ')) : '<span style="color:#16a34a">Normal</span>'} | Spine: ${fieldVal(findCheckedRadio('spine_assessment'))}<br>`;
+        n += `Knee examination: ${kneeExam.length ? esc(kneeExam.join(', ')) : '<span style="color:#15803d">Normal</span>'} | Spine: ${fieldVal(findCheckedRadio('spine_assessment'))}<br>`;
         n += `NOTE: Torsion can present as a limp — testes examined: ${ph('not recorded')}<br>`;
 
         // --- Kocher ---
@@ -383,17 +383,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const kEsr = findCheckedRadio('kocher_esr');
         const kWbc = findCheckedRadio('kocher_wbc');
         const kCrp = findCheckedRadio('kocher_crp');
-        const kocherItem = (v) => v === 'Yes' ? `<span style="color:#dc2626;font-weight:bold">Yes</span>` : fieldVal(v);
+        const kocherItem = (v) => v === 'Yes' ? `<span style="color:#b91c1c;font-weight:bold">Yes</span>` : fieldVal(v);
         n += `Fever &gt;38.5°C: ${kocherItem(kFever)} | Non-weight bearing: ${kocherItem(kNwb)} | ESR ≥40: ${kocherItem(kEsr)} | WBC &gt;12: ${kocherItem(kWbc)} | CRP &gt;20: ${kocherItem(kCrp)}<br>`;
         const { score } = getKocherScore();
         const result = KOCHER_RESULTS[score] || KOCHER_RESULTS[0];
-        let scoreColour = '#16a34a';
+        let scoreColour = '#15803d';
         let scoreText = `Low probability`;
-        if (score === 2) { scoreColour = '#d97706'; scoreText = 'Moderate probability — consider aspiration'; }
-        else if (score === 3 || score === 4) { scoreColour = '#dc2626'; scoreText = 'HIGH probability — urgent orthopaedics'; }
-        else if (score === 5) { scoreColour = '#dc2626'; scoreText = 'TREAT AS SEPTIC ARTHRITIS — emergency orthopaedics'; }
+        if (score === 2) { scoreColour = '#b45309'; scoreText = 'Moderate probability — consider aspiration'; }
+        else if (score === 3 || score === 4) { scoreColour = '#b91c1c'; scoreText = 'HIGH probability — urgent orthopaedics'; }
+        else if (score === 5) { scoreColour = '#b91c1c'; scoreText = 'TREAT AS SEPTIC ARTHRITIS — emergency orthopaedics'; }
         n += `Score: ${score}/5 — <span style="color:${scoreColour};font-weight:bold">${scoreText}</span> (${result.prob})<br>`;
-        n += `<span style="color:#d97706;font-weight:bold">⚠️ NOTE: Septic arthritis can still be present in the absence of all criteria</span><br>`;
+        n += `<span style="color:#b45309;font-weight:bold">⚠️ NOTE: Septic arthritis can still be present in the absence of all criteria</span><br>`;
 
         // --- Investigations ---
         n += heading('INVESTIGATIONS');
@@ -453,8 +453,8 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         const activeFlags = Object.keys(flags).filter(k => flags[k]).map(k => flagLabels[k]);
         n += activeFlags.length
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ ${esc(activeFlags.join(', '))}</span><br>`
-            : `<span style="color:#16a34a">No red flags identified</span><br>`;
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ ${esc(activeFlags.join(', '))}</span><br>`
+            : `<span style="color:#15803d">No red flags identified</span><br>`;
 
         // --- Management ---
         n += heading('MANAGEMENT &amp; DISPOSITION');

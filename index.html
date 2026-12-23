@@ -230,6 +230,12 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style id="a11y-fixes">
+/* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
+html .text-slate-400,html .text-slate-500,html .text-gray-400,html .text-gray-500{color:#475569}
+html [class*="bg-slate-7"] .text-slate-400,html [class*="bg-slate-8"] .text-slate-400,html [class*="bg-slate-9"] .text-slate-400,html [class*="bg-slate-7"] .text-slate-500,html [class*="bg-slate-8"] .text-slate-500,html [class*="bg-slate-9"] .text-slate-500,html [class*="bg-gray-7"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-400,html [class*="bg-gray-9"] .text-gray-400,html [class*="bg-gray-8"] .text-gray-500,html [class*="bg-gray-9"] .text-gray-500{color:#cbd5e1}
+html .text-green-600{color:#15803d}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased pb-10">
 
@@ -288,23 +294,23 @@
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                             <div class="md:col-span-2">
                                 <label class="field-label">Name</label>
-                                <input type="text" id="p_name">
+                                <input type="text" id="p_name" aria-label="Name">
                             </div>
                             <div>
                                 <label class="field-label">Date of Birth</label>
-                                <input type="date" id="p_dob">
+                                <input type="date" id="p_dob" aria-label="Date of Birth">
                             </div>
                             <div>
                                 <label class="field-label">Age (calculated)</label>
-                                <input type="text" id="p_age" readonly class="bg-slate-100 font-bold">
+                                <input type="text" id="p_age" aria-label="Age (calculated)" readonly class="bg-slate-100 font-bold">
                             </div>
                             <div>
                                 <label class="field-label">Weight (kg)</label>
-                                <input type="number" id="p_weight" step="0.1">
+                                <input type="number" id="p_weight" aria-label="Weight (kg)" step="0.1">
                             </div>
                             <div>
                                 <label class="field-label">Gender</label>
-                                <select id="p_gender">
+                                <select id="p_gender" aria-label="Gender">
                                     <option value=""></option>
                                     <option>Male</option>
                                     <option>Female</option>
@@ -313,7 +319,7 @@
                             </div>
                             <div class="md:col-span-2">
                                 <label class="field-label">Referral Source</label>
-                                <select id="p_referral">
+                                <select id="p_referral" aria-label="Referral Source">
                                     <option value=""></option>
                                     <option>Self-presented</option>
                                     <option>GP referral</option>
@@ -379,7 +385,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="field-label">Pain Character</label>
-                                <select id="pain_character">
+                                <select id="pain_character" aria-label="Pain Character">
                                     <option value=""></option>
                                     <option>Aching</option>
                                     <option>Sharp</option>
@@ -389,7 +395,7 @@
                             </div>
                             <div>
                                 <label class="field-label">Pain Score (0–10)</label>
-                                <input type="number" id="pain_score" min="0" max="10">
+                                <input type="number" id="pain_score" aria-label="Pain Score (0–10)" min="0" max="10">
                             </div>
                         </div>
 
@@ -555,12 +561,12 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
                                 <label class="field-label">Temperature (°C)</label>
-                                <input type="number" id="exam_temp" step="0.1">
+                                <input type="number" id="exam_temp" aria-label="Temperature (°C)" step="0.1">
                                 <p id="temp_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ &gt;38.5°C — fever flag</p>
                             </div>
                             <div>
                                 <label class="field-label">Heart Rate (bpm)</label>
-                                <input type="number" id="exam_hr">
+                                <input type="number" id="exam_hr" aria-label="Heart Rate (bpm)">
                             </div>
                             <div>
                                 <label class="field-label">Other Observations</label>
@@ -604,19 +610,19 @@
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-2">
                                 <div>
                                     <label class="field-label">Internal Rotation (°)</label>
-                                    <input type="number" id="hip_ir">
+                                    <input type="number" id="hip_ir" aria-label="Internal Rotation (°)">
                                 </div>
                                 <div>
                                     <label class="field-label">External Rotation (°)</label>
-                                    <input type="number" id="hip_er">
+                                    <input type="number" id="hip_er" aria-label="External Rotation (°)">
                                 </div>
                                 <div>
                                     <label class="field-label">Flexion (°)</label>
-                                    <input type="number" id="hip_flexion">
+                                    <input type="number" id="hip_flexion" aria-label="Flexion (°)">
                                 </div>
                                 <div>
                                     <label class="field-label">Abduction (°)</label>
-                                    <input type="number" id="hip_abduction">
+                                    <input type="number" id="hip_abduction" aria-label="Abduction (°)">
                                 </div>
                             </div>
                             <p class="clue-text mb-3">Reduced internal rotation suggests intra-articular hip pathology (septic arthritis, transient synovitis, SUFE, Perthes).</p>
@@ -789,17 +795,17 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-slate-200 pt-4">
                             <div>
                                 <label class="field-label">WBC (/mm³)</label>
-                                <input type="number" id="result_wbc">
+                                <input type="number" id="result_wbc" aria-label="WBC (/mm³)">
                                 <p id="wbc_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ &gt;12,000 — Kocher criterion met</p>
                             </div>
                             <div>
                                 <label class="field-label">CRP (mg/L)</label>
-                                <input type="number" id="result_crp">
+                                <input type="number" id="result_crp" aria-label="CRP (mg/L)">
                                 <p id="crp_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ &gt;20 — Caird criterion met</p>
                             </div>
                             <div>
                                 <label class="field-label">ESR (mm/hr)</label>
-                                <input type="number" id="result_esr">
+                                <input type="number" id="result_esr" aria-label="ESR (mm/hr)">
                                 <p id="esr_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ ≥40 — Kocher criterion met</p>
                             </div>
                         </div>
@@ -955,7 +961,7 @@
                         <div class="border-t border-slate-200 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="field-label">Most Likely Diagnosis</label>
-                                <select id="most_likely_dx">
+                                <select id="most_likely_dx" aria-label="Most Likely Diagnosis">
                                     <option value=""></option>
                                     <option>Septic arthritis / osteomyelitis</option>
                                     <option>Developmental hip dysplasia</option>
@@ -1127,7 +1133,7 @@
 
                         <div class="border-t border-slate-200 pt-4">
                             <label class="field-label mb-2">Disposition</label>
-                            <select id="disposition">
+                            <select id="disposition" aria-label="Disposition">
                                 <option value=""></option>
                                 <option>Home with advice</option>
                                 <option>Come back if worsening</option>
@@ -1147,7 +1153,7 @@
                             </div>
                             <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
                                 <label class="field-label mb-2">Follow-Up</label>
-                                <select id="followup_type">
+                                <select id="followup_type" aria-label="Follow-Up">
                                     <option value=""></option>
                                     <option>GP</option>
                                     <option>Ortho clinic</option>
@@ -1161,11 +1167,11 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-200 pt-4">
                             <div>
                                 <label class="field-label">Responsible Clinician Name</label>
-                                <input type="text" id="responsible_clinician">
+                                <input type="text" id="responsible_clinician" aria-label="Responsible Clinician Name">
                             </div>
                             <div>
                                 <label class="field-label">Senior Review By</label>
-                                <input type="text" id="senior_review">
+                                <input type="text" id="senior_review" aria-label="Senior Review By">
                             </div>
                         </div>
 
