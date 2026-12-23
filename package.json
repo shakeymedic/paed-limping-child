@@ -1,0 +1,8 @@
+{
+  "name": "paed-limping-child",
+  "private": true,
+  "description": "Paediatric Limping Child Assessment. The tool itself is static HTML; this file only runs the tests.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
