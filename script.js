@@ -47,6 +47,8 @@ function copyRichText() {
 
 // ===================== STORAGE =====================
 const STORAGE_KEY = 'paed_limp_data';
+// Entries live in sessionStorage only, so they go when the tab closes. Remove any copy an older version left on the device.
+try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
 
 // ===================== COPY RICH TEXT (exact required implementation) =====================
 
@@ -487,18 +489,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const key = el.id ? el.id : 'chk_' + Array.from(document.querySelectorAll('input[type=checkbox]')).indexOf(el);
             data[key] = el.checked;
         });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         const status = $('saveStatus');
         if (status) {
             status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Saved';
             setTimeout(() => {
-                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Auto-save';
+                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Cleared when tab closes';
             }, 1200);
         }
     }
 
     function loadState() {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = sessionStorage.getItem(STORAGE_KEY);
         if (!saved) { return; }
         try {
             const data = JSON.parse(saved);
@@ -562,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ($('resetData')) {
         $('resetData').addEventListener('click', () => {
             if (!confirm('Reset the entire form? This cannot be undone.')) return;
-            localStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(STORAGE_KEY);
             document.querySelectorAll('input, textarea, select').forEach(el => {
                 if (el.type === 'checkbox' || el.type === 'radio') {
                     el.checked = false;

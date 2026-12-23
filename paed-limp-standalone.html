@@ -242,7 +242,7 @@
                         <p class="text-[10px] font-bold flex items-center gap-2" style="color:#01696F;">
                             NICE / RCEM Evidence-Based
                             <span class="text-green-600 flex items-center gap-1" id="saveStatus">
-                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Auto-save
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Cleared on close
                             </span>
                         </p>
                     </div>
@@ -1248,6 +1248,8 @@ function copyRichText() {
 
 // ===================== STORAGE =====================
 const STORAGE_KEY = 'paed_limp_data';
+// Entries live in sessionStorage only, so they go when the tab closes. Remove any copy an older version left on the device.
+try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
 
 // ===================== COPY RICH TEXT (exact required implementation) =====================
 
@@ -1693,7 +1695,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (status) {
             status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Saved';
             setTimeout(() => {
-                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Auto-save';
+                status.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Cleared on close';
             }, 1200);
         }
     }
