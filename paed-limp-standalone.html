@@ -284,23 +284,23 @@
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                             <div class="md:col-span-2">
                                 <label class="field-label">Name</label>
-                                <input type="text" id="p_name">
+                                <input type="text" id="p_name" aria-label="Name">
                             </div>
                             <div>
                                 <label class="field-label">Date of Birth</label>
-                                <input type="date" id="p_dob">
+                                <input type="date" id="p_dob" aria-label="Date of Birth">
                             </div>
                             <div>
                                 <label class="field-label">Age (calculated)</label>
-                                <input type="text" id="p_age" readonly class="bg-slate-100 font-bold">
+                                <input type="text" id="p_age" aria-label="Age (calculated)" readonly class="bg-slate-100 font-bold">
                             </div>
                             <div>
                                 <label class="field-label">Weight (kg)</label>
-                                <input type="number" id="p_weight" step="0.1">
+                                <input type="number" id="p_weight" aria-label="Weight (kg)" step="0.1">
                             </div>
                             <div>
                                 <label class="field-label">Gender</label>
-                                <select id="p_gender">
+                                <select id="p_gender" aria-label="Gender">
                                     <option value=""></option>
                                     <option>Male</option>
                                     <option>Female</option>
@@ -309,7 +309,7 @@
                             </div>
                             <div class="md:col-span-2">
                                 <label class="field-label">Referral Source</label>
-                                <select id="p_referral">
+                                <select id="p_referral" aria-label="Referral Source">
                                     <option value=""></option>
                                     <option>Self-presented</option>
                                     <option>GP referral</option>
@@ -375,7 +375,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="field-label">Pain Character</label>
-                                <select id="pain_character">
+                                <select id="pain_character" aria-label="Pain Character">
                                     <option value=""></option>
                                     <option>Aching</option>
                                     <option>Sharp</option>
@@ -385,7 +385,7 @@
                             </div>
                             <div>
                                 <label class="field-label">Pain Score (0–10)</label>
-                                <input type="number" id="pain_score" min="0" max="10">
+                                <input type="number" id="pain_score" aria-label="Pain Score (0–10)" min="0" max="10">
                             </div>
                         </div>
 
@@ -551,12 +551,12 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
                                 <label class="field-label">Temperature (°C)</label>
-                                <input type="number" id="exam_temp" step="0.1">
+                                <input type="number" id="exam_temp" aria-label="Temperature (°C)" step="0.1">
                                 <p id="temp_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ &gt;38.5°C — fever flag</p>
                             </div>
                             <div>
                                 <label class="field-label">Heart Rate (bpm)</label>
-                                <input type="number" id="exam_hr">
+                                <input type="number" id="exam_hr" aria-label="Heart Rate (bpm)">
                             </div>
                             <div>
                                 <label class="field-label">Other Observations</label>
@@ -600,19 +600,19 @@
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-2">
                                 <div>
                                     <label class="field-label">Internal Rotation (°)</label>
-                                    <input type="number" id="hip_ir">
+                                    <input type="number" id="hip_ir" aria-label="Internal Rotation (°)">
                                 </div>
                                 <div>
                                     <label class="field-label">External Rotation (°)</label>
-                                    <input type="number" id="hip_er">
+                                    <input type="number" id="hip_er" aria-label="External Rotation (°)">
                                 </div>
                                 <div>
                                     <label class="field-label">Flexion (°)</label>
-                                    <input type="number" id="hip_flexion">
+                                    <input type="number" id="hip_flexion" aria-label="Flexion (°)">
                                 </div>
                                 <div>
                                     <label class="field-label">Abduction (°)</label>
-                                    <input type="number" id="hip_abduction">
+                                    <input type="number" id="hip_abduction" aria-label="Abduction (°)">
                                 </div>
                             </div>
                             <p class="clue-text mb-3">Reduced internal rotation suggests intra-articular hip pathology (septic arthritis, transient synovitis, SUFE, Perthes).</p>
@@ -785,17 +785,17 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-slate-200 pt-4">
                             <div>
                                 <label class="field-label">WBC (/mm³)</label>
-                                <input type="number" id="result_wbc">
+                                <input type="number" id="result_wbc" aria-label="WBC (/mm³)">
                                 <p id="wbc_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ &gt;12,000 — Kocher criterion met</p>
                             </div>
                             <div>
                                 <label class="field-label">CRP (mg/L)</label>
-                                <input type="number" id="result_crp">
+                                <input type="number" id="result_crp" aria-label="CRP (mg/L)">
                                 <p id="crp_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ &gt;20 — Caird criterion met</p>
                             </div>
                             <div>
                                 <label class="field-label">ESR (mm/hr)</label>
-                                <input type="number" id="result_esr">
+                                <input type="number" id="result_esr" aria-label="ESR (mm/hr)">
                                 <p id="esr_flag" class="text-xs font-bold text-red-600 mt-1 hidden">⚠️ ≥40 — Kocher criterion met</p>
                             </div>
                         </div>
@@ -951,7 +951,7 @@
                         <div class="border-t border-slate-200 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="field-label">Most Likely Diagnosis</label>
-                                <select id="most_likely_dx">
+                                <select id="most_likely_dx" aria-label="Most Likely Diagnosis">
                                     <option value=""></option>
                                     <option>Septic arthritis / osteomyelitis</option>
                                     <option>Developmental hip dysplasia</option>
@@ -1123,7 +1123,7 @@
 
                         <div class="border-t border-slate-200 pt-4">
                             <label class="field-label mb-2">Disposition</label>
-                            <select id="disposition">
+                            <select id="disposition" aria-label="Disposition">
                                 <option value=""></option>
                                 <option>Home with advice</option>
                                 <option>Come back if worsening</option>
@@ -1143,7 +1143,7 @@
                             </div>
                             <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
                                 <label class="field-label mb-2">Follow-Up</label>
-                                <select id="followup_type">
+                                <select id="followup_type" aria-label="Follow-Up">
                                     <option value=""></option>
                                     <option>GP</option>
                                     <option>Ortho clinic</option>
@@ -1157,11 +1157,11 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-200 pt-4">
                             <div>
                                 <label class="field-label">Responsible Clinician Name</label>
-                                <input type="text" id="responsible_clinician">
+                                <input type="text" id="responsible_clinician" aria-label="Responsible Clinician Name">
                             </div>
                             <div>
                                 <label class="field-label">Senior Review By</label>
-                                <input type="text" id="senior_review">
+                                <input type="text" id="senior_review" aria-label="Senior Review By">
                             </div>
                         </div>
 
@@ -1491,7 +1491,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ph(text) {
-        return `<span style="color:#94a3b8">[${text || 'not recorded'}]</span>`;
+        return `<span style="color:#475569">[${text || 'not recorded'}]</span>`;
     }
 
     function fieldVal(v, placeholder) {
@@ -1508,7 +1508,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const dateStr = now.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: '2-digit' });
         const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
-        n += `<b style="font-weight:bold;">LIMPING CHILD ASSESSMENT</b> <span style="font-size:0.85em;color:#64748b;">[${dateStr} ${timeStr}]</span><br>`;
+        n += `<b style="font-weight:bold;">LIMPING CHILD ASSESSMENT</b> <span style="font-size:0.85em;color:#475569;">[${dateStr} ${timeStr}]</span><br>`;
 
         // --- Patient summary ---
         n += heading('PATIENT SUMMARY');
@@ -1523,12 +1523,12 @@ document.addEventListener('DOMContentLoaded', () => {
         n += `Pain location: ${painLoc.length ? esc(painLoc.join(', ')) : ph('not specified')} | Character: ${fieldVal(val('pain_character'))} | Score: ${val('pain_score') ? esc(val('pain_score')) + '/10' : ph('not recorded')}<br>`;
         const wb = findCheckedRadio('weight_bearing');
         const wbText = wb === 'Non-weight-bearing'
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: Non-weight-bearing</span>`
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: Non-weight-bearing</span>`
             : fieldVal(wb);
         n += `Weight bearing: ${wbText}<br>`;
         const feverPresent = findCheckedRadio('fever_present');
         const feverText = feverPresent === 'Yes'
-            ? `<span style="color:#d97706;font-weight:bold">⚠️ Yes</span>${val('fever_temp') ? ' (' + esc(val('fever_temp')) + '°C)' : ''}`
+            ? `<span style="color:#b45309;font-weight:bold">⚠️ Yes</span>${val('fever_temp') ? ' (' + esc(val('fever_temp')) + '°C)' : ''}`
             : fieldVal(feverPresent);
         n += `Fever: ${feverText}${val('fever_temp') && feverPresent !== 'Yes' ? ' | Temperature: ' + esc(val('fever_temp')) : ''}<br>`;
         const illness = findCheckedRadio('recent_illness');
@@ -1541,19 +1541,19 @@ document.addEventListener('DOMContentLoaded', () => {
         n += `Morning stiffness: ${fieldVal(stiff === 'Yes' ? 'Yes' + (val('stiffness_duration') ? ' (' + val('stiffness_duration') + ' min)' : '') : stiff)} | `;
         const nightPain = findCheckedRadio('night_pain');
         const nightPainText = nightPain === 'Yes'
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ Yes</span>`
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ Yes</span>`
             : fieldVal(nightPain);
         n += `Night pain: ${nightPainText}<br>`;
         const constitutional = checkedValues('.constitutional');
-        n += `Constitutional symptoms: ${constitutional.length ? esc(constitutional.join(', ')) : '<span style="color:#16a34a">None</span>'}<br>`;
+        n += `Constitutional symptoms: ${constitutional.length ? esc(constitutional.join(', ')) : '<span style="color:#15803d">None</span>'}<br>`;
         const pmh = checkedValues('.pmh');
-        n += `Past history: ${pmh.length ? esc(pmh.join(', ')) : '<span style="color:#16a34a">None relevant</span>'}<br>`;
+        n += `Past history: ${pmh.length ? esc(pmh.join(', ')) : '<span style="color:#15803d">None relevant</span>'}<br>`;
 
         // --- pGALS ---
         n += heading('pGALS SCREENING');
         const pgalsLine = (id, label) => {
             const el = $(id);
-            const text = el && el.checked ? '<span style="color:#16a34a">Normal</span>' : ph('not performed');
+            const text = el && el.checked ? '<span style="color:#15803d">Normal</span>' : ph('not performed');
             n += `${label}: ${text}<br>`;
         };
         pgalsLine('pgals_gait_normal', 'Gait');
@@ -1566,15 +1566,15 @@ document.addEventListener('DOMContentLoaded', () => {
         n += heading('EXAMINATION');
         n += `Appearance: ${fieldVal(findCheckedRadio('general_appearance'))} | Temperature: ${val('exam_temp') ? esc(val('exam_temp')) + '°C' : ph('not recorded')} | HR: ${fieldVal(val('exam_hr'))}<br>`;
         const gait = checkedValues('.gait');
-        n += `Gait: ${gait.length ? esc(gait.join(', ')) : '<span style="color:#16a34a">Normal</span>'}<br>`;
+        n += `Gait: ${gait.length ? esc(gait.join(', ')) : '<span style="color:#15803d">Normal</span>'}<br>`;
         const limbSigns = checkedValues('.limb-sign');
-        n += `Affected limb: ${limbSigns.length ? `<span style="color:#dc2626;font-weight:bold">⚠️ POSITIVE: ${esc(limbSigns.join(', '))}</span>` : '<span style="color:#16a34a">No swelling/erythema/warmth/deformity</span>'}<br>`;
+        n += `Affected limb: ${limbSigns.length ? `<span style="color:#b91c1c;font-weight:bold">⚠️ POSITIVE: ${esc(limbSigns.join(', '))}</span>` : '<span style="color:#15803d">No swelling/erythema/warmth/deformity</span>'}<br>`;
         n += `Hip examination: IR ${val('hip_ir') ? esc(val('hip_ir')) + '°' : ph('n/a')} | ER ${val('hip_er') ? esc(val('hip_er')) + '°' : ph('n/a')} | Flexion ${val('hip_flexion') ? esc(val('hip_flexion')) + '°' : ph('n/a')} | Abduction ${val('hip_abduction') ? esc(val('hip_abduction')) + '°' : ph('n/a')}<br>`;
         n += `Pain on movement: ${fieldVal(findCheckedRadio('hip_pain_movement'))} | Log roll: ${fieldVal(findCheckedRadio('log_roll'))} | FABER: ${fieldVal(findCheckedRadio('faber_test'))} | Thomas test: ${fieldVal(findCheckedRadio('thomas_test'))}<br>`;
         const legLength = findCheckedRadio('leg_length_discrepancy');
         n += `Leg length discrepancy: ${fieldVal(legLength === 'Yes' ? 'Yes' + (val('leg_length_measured') ? ' (' + val('leg_length_measured') + ' cm)' : '') : legLength)}<br>`;
         const kneeExam = checkedValues('.knee-exam');
-        n += `Knee examination: ${kneeExam.length ? esc(kneeExam.join(', ')) : '<span style="color:#16a34a">Normal</span>'} | Spine: ${fieldVal(findCheckedRadio('spine_assessment'))}<br>`;
+        n += `Knee examination: ${kneeExam.length ? esc(kneeExam.join(', ')) : '<span style="color:#15803d">Normal</span>'} | Spine: ${fieldVal(findCheckedRadio('spine_assessment'))}<br>`;
         n += `NOTE: Torsion can present as a limp — testes examined: ${ph('not recorded')}<br>`;
 
         // --- Kocher ---
@@ -1584,17 +1584,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const kEsr = findCheckedRadio('kocher_esr');
         const kWbc = findCheckedRadio('kocher_wbc');
         const kCrp = findCheckedRadio('kocher_crp');
-        const kocherItem = (v) => v === 'Yes' ? `<span style="color:#dc2626;font-weight:bold">Yes</span>` : fieldVal(v);
+        const kocherItem = (v) => v === 'Yes' ? `<span style="color:#b91c1c;font-weight:bold">Yes</span>` : fieldVal(v);
         n += `Fever &gt;38.5°C: ${kocherItem(kFever)} | Non-weight bearing: ${kocherItem(kNwb)} | ESR ≥40: ${kocherItem(kEsr)} | WBC &gt;12: ${kocherItem(kWbc)} | CRP &gt;20: ${kocherItem(kCrp)}<br>`;
         const { score } = getKocherScore();
         const result = KOCHER_RESULTS[score] || KOCHER_RESULTS[0];
-        let scoreColour = '#16a34a';
+        let scoreColour = '#15803d';
         let scoreText = `Low probability`;
-        if (score === 2) { scoreColour = '#d97706'; scoreText = 'Moderate probability — consider aspiration'; }
-        else if (score === 3 || score === 4) { scoreColour = '#dc2626'; scoreText = 'HIGH probability — urgent orthopaedics'; }
-        else if (score === 5) { scoreColour = '#dc2626'; scoreText = 'TREAT AS SEPTIC ARTHRITIS — emergency orthopaedics'; }
+        if (score === 2) { scoreColour = '#b45309'; scoreText = 'Moderate probability — consider aspiration'; }
+        else if (score === 3 || score === 4) { scoreColour = '#b91c1c'; scoreText = 'HIGH probability — urgent orthopaedics'; }
+        else if (score === 5) { scoreColour = '#b91c1c'; scoreText = 'TREAT AS SEPTIC ARTHRITIS — emergency orthopaedics'; }
         n += `Score: ${score}/5 — <span style="color:${scoreColour};font-weight:bold">${scoreText}</span> (${result.prob})<br>`;
-        n += `<span style="color:#d97706;font-weight:bold">⚠️ NOTE: Septic arthritis can still be present in the absence of all criteria</span><br>`;
+        n += `<span style="color:#b45309;font-weight:bold">⚠️ NOTE: Septic arthritis can still be present in the absence of all criteria</span><br>`;
 
         // --- Investigations ---
         n += heading('INVESTIGATIONS');
@@ -1654,8 +1654,8 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         const activeFlags = Object.keys(flags).filter(k => flags[k]).map(k => flagLabels[k]);
         n += activeFlags.length
-            ? `<span style="color:#dc2626;font-weight:bold">⚠️ ${esc(activeFlags.join(', '))}</span><br>`
-            : `<span style="color:#16a34a">No red flags identified</span><br>`;
+            ? `<span style="color:#b91c1c;font-weight:bold">⚠️ ${esc(activeFlags.join(', '))}</span><br>`
+            : `<span style="color:#15803d">No red flags identified</span><br>`;
 
         // --- Management ---
         n += heading('MANAGEMENT &amp; DISPOSITION');
