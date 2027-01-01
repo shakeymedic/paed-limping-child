@@ -169,15 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if ($('p_dob')) $('p_dob').addEventListener('change', updateAge);
 
-    // ===================== KOCHER CRITERIA CALCULATOR =====================
-    const KOCHER_RESULTS = {
-        0: { prob: '16.9%', label: 'Unlikely septic arthritis', action: 'Continue standard assessment; consider transient synovitis', tier: 'green' },
-        1: { prob: '36.7%', label: 'Low probability', action: 'Close observation; consider transient synovitis; review inflammatory markers', tier: 'green' },
-        2: { prob: '62.4%', label: 'Moderate probability — consider aspiration', action: 'Discuss with orthopaedics; consider joint aspiration', tier: 'amber' },
-        3: { prob: '82.6%', label: 'High probability — urgent orthopaedics', action: 'Urgent orthopaedic referral required', tier: 'red' },
-        4: { prob: '93.1%', label: 'Very high — emergency orthopaedics', action: 'Emergency orthopaedic referral required', tier: 'red' },
-        5: { prob: '97.5%', label: 'Treat as septic arthritis', action: 'Treat as septic arthritis — emergency orthopaedics + IV antibiotics', tier: 'red' }
-    };
+    // ===================== KOCHER CRITERIA COUNT =====================
+    // The tool counts the criteria present and shows the published table beside it. It does not give this
+    // child a % risk: an individual probability output is likely to make software a medical device under
+    // MHRA guidance (v1.10g, October 2026).
 
     function getKocherScore() {
         const items = ['kocher_fever', 'kocher_nwb', 'kocher_esr', 'kocher_wbc', 'kocher_crp'];
@@ -193,27 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateKocher() {
         const { score } = getKocherScore();
-        const result = KOCHER_RESULTS[score] || KOCHER_RESULTS[0];
-        if ($('kocherScoreDisplay')) $('kocherScoreDisplay').textContent = score + ' / 5';
-        if ($('kocherProbDisplay')) $('kocherProbDisplay').textContent = result.prob + ' — ' + result.label;
-        if ($('kocherActionDisplay')) $('kocherActionDisplay').textContent = result.action;
-
-        const card = $('kocherResultCard');
-        if (card) {
-            card.classList.remove(
-                'bg-slate-50', 'border-slate-300',
-                'bg-green-50', 'border-green-400',
-                'bg-amber-50', 'border-amber-400',
-                'bg-red-50', 'border-red-500'
-            );
-            if (result.tier === 'green') {
-                card.classList.add('bg-green-50', 'border-green-400');
-            } else if (result.tier === 'amber') {
-                card.classList.add('bg-amber-50', 'border-amber-400');
-            } else {
-                card.classList.add('bg-red-50', 'border-red-500');
-            }
-        }
+        if ($('kocherScoreDisplay')) $('kocherScoreDisplay').textContent = score + ' of 5';
         return score;
     }
 
@@ -386,13 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const kocherItem = (v) => v === 'Yes' ? `<span style="color:#b91c1c;font-weight:bold">Yes</span>` : fieldVal(v);
         n += `Fever &gt;38.5°C: ${kocherItem(kFever)} | Non-weight bearing: ${kocherItem(kNwb)} | ESR ≥40: ${kocherItem(kEsr)} | WBC &gt;12: ${kocherItem(kWbc)} | CRP &gt;20: ${kocherItem(kCrp)}<br>`;
         const { score } = getKocherScore();
-        const result = KOCHER_RESULTS[score] || KOCHER_RESULTS[0];
-        let scoreColour = '#15803d';
-        let scoreText = `Low probability`;
-        if (score === 2) { scoreColour = '#b45309'; scoreText = 'Moderate probability — consider aspiration'; }
-        else if (score === 3 || score === 4) { scoreColour = '#b91c1c'; scoreText = 'HIGH probability — urgent orthopaedics'; }
-        else if (score === 5) { scoreColour = '#b91c1c'; scoreText = 'TREAT AS SEPTIC ARTHRITIS — emergency orthopaedics'; }
-        n += `Score: ${score}/5 — <span style="color:${scoreColour};font-weight:bold">${scoreText}</span> (${result.prob})<br>`;
+        n += `Kocher criteria present: ${score} of 5<br>`;
         n += `<span style="color:#b45309;font-weight:bold">⚠️ NOTE: Septic arthritis can still be present in the absence of all criteria</span><br>`;
 
         // --- Investigations ---

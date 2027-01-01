@@ -701,7 +701,7 @@ html .text-green-600{color:#15803d}
                 <section class="section-card border-2 border-red-300" id="sec-kocher">
                     <div class="section-header" style="background-color:#7f1d1d;">4. Kocher Criteria — Septic Arthritis of the Hip</div>
                     <div class="section-body space-y-4">
-                        <p class="text-xs text-slate-500">Four original Kocher (1999) criteria plus the Caird (2006) modification (CRP). Live probability calculated as each criterion is answered.</p>
+                        <p class="text-xs text-slate-500">Four original Kocher (1999) criteria plus the Caird (2006) modification (CRP). The tool counts the criteria present; it does not give a risk for this child.</p>
 
                         <div class="space-y-2">
                             <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg bg-slate-50">
@@ -742,10 +742,17 @@ html .text-green-600{color:#15803d}
                         </div>
 
                         <div id="kocherResultCard" class="p-4 rounded-xl border-2 bg-slate-50 border-slate-300 text-center">
-                            <p class="text-xs font-black uppercase text-slate-500 mb-1">Kocher Score</p>
-                            <p class="text-3xl font-black text-slate-800" id="kocherScoreDisplay">0 / 5</p>
-                            <p class="text-lg font-black mt-1" id="kocherProbDisplay">16.9% — Unlikely septic arthritis</p>
-                            <p class="text-xs font-bold mt-1" id="kocherActionDisplay">Continue standard assessment; consider transient synovitis</p>
+                            <p class="text-xs font-black uppercase text-slate-500 mb-1">Kocher criteria present</p>
+                            <p class="text-3xl font-black text-slate-800" id="kocherScoreDisplay">0 of 5</p>
+                        </div>
+
+                        <div class="border border-slate-300 rounded-lg p-3">
+                            <p class="text-xs font-black uppercase text-slate-600 mb-1">Published figures (Caird et al, J Bone Joint Surg Am 2006, study population)</p>
+                            <table class="w-full text-xs text-left" id="kocherTable">
+                                <thead><tr><th class="py-1">Criteria present</th><th class="py-1">Septic arthritis in the study</th></tr></thead>
+                                <tbody><tr><td>0</td><td>16.9%</td></tr><tr><td>1</td><td>36.7%</td></tr><tr><td>2</td><td>62.4%</td></tr><tr><td>3</td><td>82.6%</td></tr><tr><td>4</td><td>93.1%</td></tr><tr><td>5</td><td>97.5%</td></tr></tbody>
+                            </table>
+                            <p class="text-[11px] text-slate-500 mt-1">Figures from one study population; they are not a risk for an individual child. Use clinical judgement and your local guideline.</p>
                         </div>
 
                         <div class="bg-red-900 text-white rounded-lg p-3 text-center">
